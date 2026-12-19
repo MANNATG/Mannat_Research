@@ -1,0 +1,60 @@
+\chapter{Counterarguments and Rebuttal}\label{chp:rebuttal}
+\section{``Remove anonymity, and reviewers will be accountable''}
+\emph{Objection.} If reviewers had to sign their reports, they would be personally responsible for
+them. A reviewer whose name is public would think twice before letting an AI write the review. Open review
+would therefore solve the problem more simply than a set of new rules \parencite{rosshellauer2017}.
+
+\emph{Rebuttal.} This objection is right that accountability is missing, but signing a review does not
+show how it was written. A signed review that was produced by an AI tool still looks like a normal human
+review, and the AI-text detectors needed to check it are unreliable \parencite{sadasivan2025}. Open review
+would also bring back the costs that anonymity was meant to avoid. In the \emph{BMJ} trial, signed reviews
+were not better, but more reviewers refused to review \parencite{vanrooyen1999}, and in the study by
+\bcite{bravo2019} only 8.1\,\% of reviewers were willing to have their names published. At a time when
+venues already struggle to find reviewers \parencite{kovanis2016}, this is a serious loss. Finally,
+anonymity also protects authors: when reviewers can see author names, famous authors are favoured
+\parencite{tomkins2017}. The proposal gives editors what accountability is meant to give them, namely
+knowledge of how each review was produced, without these costs.
+
+\section{``AI reviews are good, so let them decide''}
+\emph{Objection.} The best AI reviewer studied by \bcite{kim2026} scored higher than the best human
+reviewer, and AAAI-26 participants preferred AI reviews on technical accuracy \parencite{biswas2026}.
+Keeping AI output out of the score could look like protecting human reviewers rather than protecting
+quality.
+
+\emph{Rebuttal.} These results compare single reviewers. Peer review, however, relies on several
+reviewers whose mistakes are different, so that one can catch what another misses. AI reviewers overlap
+seven times more often with each other than humans do (21\,\% against 3\,\%), and the same study lists 16
+recurring weaknesses of AI reviewers that humans do not share \parencite{kim2026}. Moreover, automatic
+reviewers do not react to flawed reasoning \parencite{dycke2026}, and their scores can be raised by
+rewriting an abstract \parencite{li2026gaming}. An AI review that counts as a vote would pass these
+weaknesses directly into decisions. As labelled extra information, it keeps its strengths, such as
+finding issues that humans missed, while humans still make the decision. The authors of the study
+themselves describe AI reviewers as a complement to humans, not a replacement \parencite{kim2026}.
+
+\section{``A ban on hidden AI use cannot be enforced''}
+\emph{Objection.} Many reviewers already ignore AI rules \parencite{naddaf2025survey}, and AI-written text
+cannot be reliably detected \parencite{sadasivan2025}. A ban would only be followed by honest reviewers.
+
+\emph{Rebuttal.} This is true for enforcement through detectors, but Rule~4 does not rely on detectors. It
+asks a simpler question: did this particular manuscript pass through an AI tool? The venue controls the
+manuscript, so it can mark it. ICML 2026 showed that this works in practice, with 497 papers rejected in a
+single review cycle \parencite{gibney2026}. The method will not catch every case, but a rule does not have
+to catch every case to change behaviour. It only needs a real chance of detection. In addition, the graded
+declaration of Rule~3 makes honesty cheaper, because light use such as language editing is allowed and no
+longer has to be hidden.
+
+\section{``A venue-run AI is a single target for manipulation''}
+\emph{Objection.} If every paper is read by the same AI system, authors can learn to optimise their
+manuscripts for it. Hidden instructions \parencite{lin2026} and rewritten abstracts \parencite{li2026gaming}
+would then work against all reviews at once. Many different tools used by many reviewers might be harder
+to target.
+
+\emph{Rebuttal.} This is the strongest objection, and it is partly correct. However, the real choice is
+not between one venue-run AI and no AI. It is between one AI system that the venue can watch and many
+hidden systems that it cannot. An attack on hidden reviewer-side tools leaves no trace. An attack on the
+venue's own system can be found, because the venue stores the inputs and outputs and can remove hidden
+text before processing. Rule~2 also limits the reward of such an attack: if the AI review carries no
+score, manipulating it does not change the decision directly. The risk does not disappear, but it becomes
+visible and manageable. A remaining limitation is that small journals may not be able to run their own AI
+systems. For them, shared services offered by publishers would be needed, similar to the shared
+infrastructure that already exists for identifiers.

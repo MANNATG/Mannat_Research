@@ -1,0 +1,44 @@
+\chapter{Background and Context}\label{chp:background}
+\section{Why peer review is anonymous}
+Peer review has well-known weaknesses. \bcite{smith2006} describes it as slow, expensive, inconsistent and
+open to bias and abuse, and \bcite{shah2022} shows that different reviewers often reach different
+verdicts on the same paper. Anonymity is meant to reduce some of these problems. Hiding the
+names of the reviewers is meant to protect them, so that a young researcher can reject a paper by a
+famous professor without risking their career. Hiding the names of the authors, as in double-blind
+review, is meant to protect the authors from prejudice. There is evidence that this second form works.
+In an experiment at a computer science conference, reviewers who could see the authors' names favoured
+papers from famous authors and top universities \parencite{tomkins2017}.
+
+Open review is the main alternative. Its supporters argue that reviewers who sign their reports take more
+care and can be held responsible \parencite{rosshellauer2017}. The evidence for this is mixed. In a
+randomised trial at the \emph{BMJ}, asking reviewers to reveal their names did not improve the quality of
+the reviews, but more of them declined to review at all \parencite{vanrooyen1999}. A study of five
+journals that published review reports found that the reports themselves could be made public without
+harm, yet only 8.1\,\% of the reviewers agreed to have their names published as well
+\parencite{bravo2019}. Before AI, therefore, the debate had reached a rough balance. Anonymity had costs,
+but removing it brought few clear benefits and made it harder to find reviewers.
+
+\section{How AI entered peer review and existing positions}
+AI can support many steps of reviewing, from summarising a paper to writing a full report
+\parencite{wu2026survey}. Two features of this use matter most here. The first is
+\emph{who runs the AI}: an individual reviewer (reviewer-side) or the venue (venue-side). The second is
+\emph{what the AI output is used for}: it can decide or change a score, or it can only be shown to humans
+as extra information that they may use or ignore.
+
+Reviewer-side use has spread quickly and mostly in secret. \bcite{liang2024monitoring} estimated that
+between 6.5\,\% and 16.9\,\% of the text in reviews at four major AI conferences in 2023 and 2024 had been
+substantially changed by an LLM. \bcite{shen2026} found that about 20\,\% of ICLR reviews and 12\,\% of
+\emph{Nature Communications} reviews from 2025 were classified as AI-generated. These are estimates based on
+detection methods, but they all point in the same direction.
+Institutions have reacted in very different ways. The US National Institutes of Health (NIH) forbids its
+grant reviewers to use generative AI at all, because an application uploaded to an external AI service
+leaves the confidential review process \parencite{nih2023}. Other venues
+took the opposite direction. At the AAAI-26 conference, every submission received one
+clearly labelled AI review in addition to the human reviews \parencite{biswas2026}. At ICML 2026,
+reviewers could choose between a policy that banned LLMs and one that allowed limited use, and the
+conference checked whether the first group kept to it \parencite{gibney2026}.
+In the literature, \bcite{hosseini2023} argue that LLMs may reduce reviewer
+fatigue but may also strengthen existing biases, and they call for openness about their use.
+\bcite{porsdammann2026} conclude that AI can help with error detection and workload, but only with clear
+rules, transparency and accountability. Editors also report growing concern about hidden AI reviews \parencite{gilestro2025,naddaf2025transforming}. What is missing is the link to anonymity:
+most rules simply trust anonymous reviewers to report their AI use honestly.

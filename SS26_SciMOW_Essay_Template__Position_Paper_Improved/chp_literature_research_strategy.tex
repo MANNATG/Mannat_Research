@@ -1,0 +1,104 @@
+\chapter{Literature Research Strategy}\label{chp:literature_research_strategy}
+
+This chapter describes how the sources for this essay were found, selected and organised, so that the
+search can be repeated. The search had two goals: to understand why
+peer review is anonymous, and to collect empirical studies on how often AI is used in peer review, what
+benefits it brings and what risks it creates.
+
+\section{Sources and Databases}
+
+The main databases were Google Scholar, arXiv, PubMed, DBLP and the ACL Anthology. Google Scholar was used
+because it covers all disciplines, including medicine, where much of the research on anonymity in peer
+review was published. arXiv and the ACL Anthology were used because most recent studies on AI reviewers
+appear there first. In addition, official policy pages (NIH), reports from conferences (ICLR, ICML, AAAI)
+and news articles in \emph{Nature} were included, because policies and recent events are often reported
+only there.
+
+\section{Search Strategy}
+
+The search was carried out with the following keyword combinations. Each query was limited to the years
+1999--2026 for anonymity and open review, and to 2022--2026 for AI-related topics, because LLM tools such
+as ChatGPT became widely available only at the end of 2022.
+
+\begingroup\small
+\begin{itemize}
+\item \texttt{"peer review" AND (anonymity OR "double-blind" OR "open peer review")}
+\item \texttt{"single-blind" AND "double-blind" AND (bias OR fairness)}
+\item \texttt{("large language model" OR LLM OR ChatGPT) AND "peer review"}
+\item \texttt{("AI-generated" OR "AI-assisted") AND review AND (detection OR prevalence)}
+\item \texttt{("LLM reviewer" OR "automatic review generation") AND (evaluation OR benchmark)}
+\item \texttt{("prompt injection" OR "hidden prompt" OR manipulation) AND "peer review"}
+\item \texttt{"peer review" AND policy AND (ICLR OR ICML OR AAAI OR NIH)}
+\end{itemize}
+\endgroup
+
+For Google Scholar and arXiv, the result lists were retrieved with a short Python script instead of the
+normal web interface. There were two reasons for this choice. First, the Google Scholar interface shows at
+most 1{,}000 results per query and offers no way to export a full result list \parencite{haddaway2015}.
+Second, Google Scholar results change over time and cannot easily be reproduced
+\parencite{gusenbauer2020}. The script therefore saved, for every query, the exact search string, the
+date of the search and the complete list of titles, years and links. With this record, the search can be
+repeated and compared later. Requests were rate-limited and results were stored locally. Every source finally cited was checked by hand against its
+DOI or arXiv entry. Further sources were found by checking the reference lists of the most relevant
+papers (backward snowballing) and newer papers that cite them (forward snowballing).
+
+\section{Inclusion and Exclusion Criteria}
+
+A source was included if it (1) dealt with the peer review of research manuscripts, (2) studied either
+reviewer anonymity or the use of AI in reviewing, and (3) either reported empirical results with a clear
+method, such as a survey, experiment or large data analysis, or stated the official policy of a funder or
+venue. Peer-reviewed publications were preferred. Preprints were only included if they reported recent
+large-scale data that was not yet available in a published form, and this applies to five of the cited
+sources.
+
+A source was excluded if it (1) was about other kinds of review, such as code review or grant review,
+unless a rule transferred directly, (2) was an opinion piece without data, except where it represented
+the view of a journal or editor, (3) repeated the results of an earlier version without new findings, or
+(4) mentioned AI only briefly without studying it.
+
+\section{Screening and Selection Workflow}
+
+The selection followed the steps of the PRISMA 2020 guideline \parencite{page2021}. Duplicates were removed,
+titles and abstracts were screened against the criteria above, and the remaining papers were read in full. Table~\ref{tab:screening} shows the number of sources at each step.
+
+\begin{table}[!htb]
+\centering
+\small
+\caption{Number of sources at each step of the literature selection.}
+\label{tab:screening}
+\begin{tabular}{lr}
+\toprule
+\textbf{Step} & \textbf{Number of sources} \\
+\midrule
+Records found by database search & \textbf{[N1]} \\
+Additional records from snowballing and policy pages & \textbf{[N2]} \\
+Records after removing duplicates & \textbf{[N3]} \\
+Records excluded after title and abstract screening & \textbf{[N4]} \\
+Full texts read & \textbf{[N5]} \\
+Full texts excluded & \textbf{[N6]} \\
+\midrule
+Sources included in the essay & 28 \\
+\quad of which peer-reviewed articles & 17 \\
+\quad of which \emph{Nature} news and comment & 5 \\
+\quad of which preprints & 5 \\
+\quad of which policy documents & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Data Extraction and Synthesis}
+
+For every included study, the following information was recorded in a table: the topic (anonymity, AI
+benefit or AI risk), the type of study, the size of the sample, the main numbers reported and the stated
+limitations. For AI studies, two further questions were recorded: who ran the AI system (the venue or an
+individual reviewer), and whether its use was visible to others. Grouping the studies by these two questions showed
+that the positive results came from open use and the negative
+results from hidden use, which became the central argument of Chapter~\ref{chp:argument}.
+
+\section{Limitations and Bias Control}
+
+To avoid a one-sided
+picture, studies reporting benefits of AI and studies reporting risks were searched for with the same
+care. Some AI studies are still preprints, as marked in the reference list.
+Finally, most large studies come from computer science conferences and may not apply fully to other
+fields.

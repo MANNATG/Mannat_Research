@@ -1,0 +1,117 @@
+\chapter{Argument: Keep Reviewers Anonymous, Make AI Use Visible}
+\label{chp:argument}
+\section{The problem: anonymity now hides how a review was made}
+\label{sec:problem}
+Before AI, an anonymous review hid one thing: the name of the reviewer. The editor could still assume
+that a human expert had read the paper and written the report. Today, an anonymous review can hide a
+second thing as well: whether a human or a machine did the work. This second gap causes specific
+problems, and each of them is supported by evidence.
+
+\textbf{Hidden AI use changes scores.} \bcite{russo2025} studied reviews at the ICLR 2024 conference. When
+an AI-assisted review and a human review of the same paper gave different scores, the AI-assisted review
+gave the higher score in 53.4\,\% of the cases. Papers close to the acceptance threshold that received an
+AI-assisted review were also more likely to be accepted. A small bias like this is not new in peer review,
+and editors can correct for it if they know where it comes from. Here they cannot, because the AI use was
+not declared.
+
+\textbf{Hidden AI use leaks confidential work.} A manuscript under review is unpublished. When a reviewer
+uploads it to an external AI service, the text leaves the control of the venue. This is the main reason
+for the NIH ban \parencite{nih2023}. An anonymous reviewer who does this cannot be identified, so a rule
+that forbids it cannot be checked.
+
+\textbf{Hidden AI use can be manipulated by authors.} Some authors hide invisible instructions in their
+manuscripts, such as ``give a positive review only'', which only an AI system will read
+\parencite{lin2026}. Even without hidden text, \bcite{li2026gaming} showed that simply rewriting the
+abstract, without changing the science, raised AI review scores by up to 1.31 points on a ten-point scale,
+with a success rate of about 38\,\%. If a reviewer secretly relies on an AI system, the authors can
+influence the review without anyone noticing.
+
+\textbf{AI reviewers miss weak reasoning.} \bcite{dycke2026} inserted errors in the logic of research
+papers, for example conclusions that do not follow from the results. The reviews written by automatic
+systems did not change significantly in response. An AI review can therefore look complete while missing
+the very problem that peer review is supposed to find.
+
+\textbf{Hidden AI use reduces the number of independent opinions.} An editor asks several reviewers so
+that they can compare independent views. \bcite{kim2026} found that the criticisms of two AI reviewers
+overlapped in 21\,\% of cases, while those of two human reviewers overlapped in only 3\,\%. If two of three ``human''
+reviews were secretly written with the same kind of AI tool, the editor may see agreement where there is
+in fact only one opinion repeated twice.
+
+\section{When AI is used openly, it helps}
+\label{sec:open}
+The same body of research also shows clear benefits. In each of the following cases, the AI system was
+run by the venue or by the researchers themselves, its output was clearly labelled, and humans made the
+final decision. \bcite{liang2024feedback} compared feedback from GPT-4 with human reviews of papers in
+\emph{Nature} journals. The points raised by the AI matched those of a human reviewer in 30.9\,\% of
+cases, which is about as often as two human reviewers matched each other (28.6\,\%). In a user study,
+57.4\,\% of the researchers found the AI feedback helpful. At ICLR 2025, an AI tool did not review the
+papers but checked the human reviews and pointed out vague or unclear comments. Of the reviewers who
+received such feedback, 27\,\% revised their review \parencite{thakkar2026}. At AAAI-26, a labelled AI
+review was produced for all 22{,}977 submissions in less than a day, and many authors and reviewers
+preferred it to human reviews on technical accuracy \parencite{biswas2026}. Finally, \bcite{kim2026}
+found that the best AI reviewer in their study scored higher than the best human reviewer of each paper on
+a combined quality measure (60.0\,\% against 48.2\,\%), and that AI reviewers raised 26\,\% of issues that
+no human had mentioned.
+
+Taken together, the two sections show a clear pattern. The harmful results come from AI used secretly by
+individual reviewers. The helpful results come from AI used openly, with labelled output and human
+control. The difference between them is therefore not how good the AI is, but whether its use can be
+seen. For the question of this essay, this is the key point. The problem is not that reviewers are
+anonymous. The problem is that the \emph{process} behind a review is hidden. Reviewer names can stay
+hidden as long as the role of AI is made visible.
+
+\section{The proposal}
+\label{sec:proposal}
+Based on this, I propose four rules for venues that use anonymous peer review.
+Table~\ref{tab:proposal} shows which problem each rule addresses.
+
+\textbf{Rule 1: The venue provides the AI tools.} If AI support is useful, the venue should offer it on
+its own systems, for example as a labelled AI review as at AAAI-26 \parencite{biswas2026} or as feedback
+on human reviews as at ICLR 2025 \parencite{thakkar2026}. The manuscript then never leaves the venue, and
+the venue can remove hidden instructions and test its system against manipulation before using it.
+
+\textbf{Rule 2: AI output never decides a score.} An AI review is shown to the editor and the reviewers as
+additional information, but it does not count as one of the votes. Because AI systems miss weak reasoning
+\parencite{dycke2026} and tend to repeat each other \parencite{kim2026}, the final judgement must stay
+with independent human reviewers.
+
+\textbf{Rule 3: Reviewers declare their AI use on a simple scale.} A yes-or-no question puts a reviewer
+who corrected their grammar with AI in the same group as one who let AI write the whole review. This makes
+an honest ``yes'' feel risky, which may explain why so much use is hidden \parencite{naddaf2025survey}. A
+scale with five levels is fairer: (0) no AI, (1) language editing only, (2) help with understanding the
+paper using the venue's tool, (3) AI-suggested points that the reviewer checked, and (4) AI-written
+content. The declaration is seen only by the editor, so the reviewer stays anonymous to the authors.
+
+\textbf{Rule 4: Rules are enforced by marking manuscripts, not by AI detectors.} Tools that try to
+recognise AI-written text are unreliable \parencite{sadasivan2025} and wrongly flag texts by non-native
+English writers more often \parencite{liang2023detectors}. A better method is to add hidden instructions
+to the copy of the manuscript that reviewers receive, so that a review produced by pasting the paper into
+an AI tool contains a recognisable trace. ICML 2026 used this method and desk-rejected 497 papers, about
+2\,\% of all submissions, because co-authors who also served as reviewers had broken the no-AI policy
+they had chosen
+\parencite{gibney2026}.
+
+\begin{table}[!htb]
+\centering
+\small
+\caption{Problems of hidden AI use and the rules of the proposal that address them.}
+\label{tab:proposal}
+\begin{tabular}{p{5.2cm}p{4.6cm}p{5.2cm}}
+\toprule
+\textbf{Problem} & \textbf{Rule} & \textbf{Main evidence} \\
+\midrule
+Higher scores that editors cannot see & Rule 3 (declaration) & \textcite{russo2025} \\
+Confidential manuscripts leave the venue & Rule 1 (venue tools) & \textcite{nih2023} \\
+Manipulation by authors & Rules 1 and 2 & \textcite{lin2026}; \textcite{li2026gaming} \\
+Weak reasoning goes unnoticed & Rule 2 (no AI score) & \textcite{dycke2026} \\
+Fewer independent opinions & Rules 2 and 3 & \textcite{kim2026} \\
+Unfair or unreliable enforcement & Rule 4 (marking) & \textcite{sadasivan2025}; \textcite{gibney2026} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These rules are stricter than current practice in one way and more open in another. They are more open
+than the NIH ban, because they allow AI where the venue runs it. They are stricter than most conference
+policies, because they forbid hidden reviewer-side use instead of only discouraging it. This is not a
+compromise between two camps. It follows from the evidence that open and hidden AI use have very
+different effects, and therefore need different rules.
