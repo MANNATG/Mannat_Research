@@ -1,0 +1,30 @@
+\chapter{Background and Context}\label{chp:background}
+``AI in peer review'' covers several quite different things, and the differences matter more than the
+label. \bcite{wu2026survey} review the technical work across review generation, rebuttal and
+meta-review support, and evaluation. For policy purposes two attributes do most of the work. The first
+is who runs the model. Either an individual reviewer pastes a manuscript into an external service,
+which will be called as the reviewer-side, the organiser running the model under its own control, will be called
+venue-side. The second is what the output is allowed to do: become or shape a score of record, or serve
+only as a labeled input to deliberation. Language polishing, comprehension support and outright review
+generation are reviewer-side. Automated feedback on a human review, a separately declared AI review and
+targeted screening for a specific property such as reproducibility \bcite{riehl2026} are venue-side.
+Only review generation and scoring are decisional and the rest are additive.
+
+On the benefit side, three claims rest on evidence rather than assertion. Model feedback is genuinely
+comparable to a mediocre human review, it improves human reviews when applied to them rather than to
+manuscripts, and it performs mechanical checks that reviewers currently skip. Fabricated references are
+the clearest example of the last: \bcite{ansari2026} traced 100 hallucinated citations that
+survived three to five expert reviewers each and appeared in 53 accepted NeurIPS 2025 papers.
+
+On the risk side there are four recurring findings. AI-assisted reviews are systematically more
+generous than human ones. Automatic reviewers fail at exactly the judgement peer review exists to
+supply, namely whether a paper's claims follow from its results. The evaluation channel can be attacked
+through the manuscript itself. And confidentiality is breached the moment an unpublished paper is sent
+to a third-party service, which is the stated basis for the NIH prohibition \bcite{nih2023}. Enforcement
+by text detection does not fix this, because detection is unreliable in principle
+\bcite{sadasivan2023} and biased against non-native English writers in practice
+\bcite{liang2023detectors}. Editors have noticed, and the tone of recent commentary reflects it
+\bcite{gilestro2025,naddaf2025transforming,porsdammann2025}.
+
+
+

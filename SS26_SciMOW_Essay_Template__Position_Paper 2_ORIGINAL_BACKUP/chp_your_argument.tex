@@ -1,0 +1,108 @@
+\chapter{Argument: Locus, Not Capability}
+\label{chp:argument}
+\section{The two literatures measure two architectures}
+\label{sec:locus}
+Put the favourable results side by side and something odd shows up. Every one of them came from a model
+the venue was running, whose output was labelled, and whose role was additive.
+
+\bcite{liang2024feedback} analysed 3{,}096 papers from fifteen Nature-family journals and
+1{,}709 ICLR submissions. GPT-4's comments overlapped with human reviewers' at 30.9\,\% and 39.2\,\%
+respectively, against a human-to-human overlap of 28.6\,\% and 35.3\,\%. In their prospective study,
+57.4\,\% of users called the feedback helpful or very helpful and 82.4\,\% judged it better than
+feedback from at least some of their human reviewers. The comparison class is the point here. Nobody is
+claiming a model matches a good reviewer; the claim is that it beats the weakest reviewer a paper is
+likely to draw. \bcite{kim2026} make this precise. Across 2{,}960 criticisms rated by 45
+domain scientists over 469 hours, every AI system they tested beat the lowest-performing human
+reviewers on every dimension, and the strongest scored above each paper's top-rated human reviewer on a
+composite of correctness, significance and evidence quality, 60.0\,\% against 48.2\,\%, with
+$p = 0.009$.
+
+The largest randomised evidence is not about reviewing manuscripts at all. \bcite{thakkar2026} deployed a feedback agent at ICLR 2025 that flagged vague comments, misreadings and
+unprofessional remarks in human reviews. Twenty-seven per cent of the reviewers who received feedback
+revised their reviews, taking up more than 12{,}000 suggestions. That benefit does not require the
+model to be a good reviewer. It only requires it to be a good detector of under-specification. \bcite{biswas2026} then showed the scale is available: one labelled AI review for each of
+22{,}977 AAAI-26 submissions, generated in under a day, rated favourably by authors and programme
+committee members.
+
+Now the unfavourable results, which share a different property. Each involves a model an individual
+reviewer invoked privately, whose output entered the record as though it were that reviewer's own
+judgement. \bcite{liang2024monitoring} estimated 6.5--16.9\,\% of review text at major AI
+venues to be substantially LLM-modified, and \bcite{shen2026} found roughly 20\,\% of ICLR
+and 12\,\% of \emph{Nature Communications} reviews from 2025 classified as AI-generated. \bcite{russo2025} identified AI-assisted reviews at ICLR 2024 and found them more generous than the
+human review of the same paper in 53.4\,\% of discordant pairs, with a causal estimate of $+3.1$
+percentage points on acceptance, concentrated among borderline submissions.
+
+A distortion that cannot be seen can not be corrected. The 3.1 point effect \bcite{russo2025}.\ measured is not
+fatal in itself. Peer review handles systematic bias by calibration all the time, and an editor who
+knows a score came from a generous instrument can discount it. What makes the effect damaging is that
+the assistance was undeclared, so the distortion is invisible at the point where scores are combined. A
+declared AI review with the same generosity would just be a known instrument with a known bias.
+
+\bcite{kim2026} report AI
+reviewers overlapping with one another at 21\,\% where human pairs overlap at 3\,\%, along with sixteen
+recurring weaknesses that human reviewers do not share. Their own conclusion is that AI reviewers
+complement humans rather than replace them. Whether that overlap is a problem depends entirely on how
+much of the panel the model occupies. One labelled AI review added to three human ones is a bounded and
+identifiable source of correlated error. An unknown fraction of the three human reviews being silently
+model-written, which is what 21\,\% at ICLR 2026 means \bcite{naddaf2025iclr}, destroys the panel's
+effective independence with no way to measure the damage. 
+An attack surface can only be defended by whoever owns the channel. Hidden white-text provide instructions of
+the ``give a positive review only'' variety \bcite{lin2026}, adversarial rewriting of an abstract, which
+\bcite{li2026gaming} show reaches an attack success rate near 38\,\% and shifts ratings by up
+to 1.31 points on a ten-point scale without touching the science, and presentation-only revisions
+\bcite{yang2026} all exploit the path from manuscript to model. A venue that runs the model owns that
+path and can sanitise inputs, run adversarial evaluation and version its prompts. A reviewer pasting a
+PDF into a consumer chatbot can do none of this, and the venue cannot do it for them, because it does
+not know the channel exists.
+
+Confidentiality, finally, is a property of infrastructure rather than of intentions. The NIH
+prohibition rests on the observation that a manuscript sent to an external service has left
+institutional control \bcite{nih2023}. Venue-hosted inference answers that directly. A rule addressed to
+individual reviewers cannot, because nobody can observe compliance.
+
+\bcite{dycke2025} isolate
+the skill of detecting faulty research logic, the internal consistency between a paper's results, its
+interpretations and its claims, and show under controlled counterfactual perturbation that automatic
+review generators fail at it. 
+\section{The proposal}
+\label{sec:proposal}
+
+
+The venues should provide the AI review. Where a venue judges the capacity useful, it
+should generate its own review rather than tolerate undeclared assistance buried inside human reports.
+AAAI-26 established feasibility on a scale \bcite{biswas2026}, and ICLR 2025 suggested that the
+highest-value application may not be review generation at all but feedback on human reviews
+\bcite{thakkar2026}.
+
+The output must be non-decisional. AI assessments are inputs to deliberation and
+never carry a score. This is precisely what makes the capability limits reported by \bcite{dycke2025} and the correlated error reported by \bcite{kim2026}\ survivable, and it is the line that separates
+augmentation from substitution.
+
+The graded declaration in place of binary permission, a yes-or-no rule forces the reviewer who
+used a model for a background summary into the same category as one who generated an entire report,
+which is the incentive structure that produced 53\,\% undeclared use in the first place
+\bcite{naddaf2025survey}. A scale running from no use, through language editing, comprehension support
+on venue infrastructure and model-proposed criticisms verified by the reviewer, to model-drafted
+substantive text makes honest declaration cheap and gives editors something to condition on.
+
+The enforcement by input instrumentation rather than output detection. Since post-hoc
+detection is unreliable \bcite{sadasivan2023} and discriminatory \bcite{liang2023detectors}, enforcement
+should target the channel instead. Watermark canaries embedded in the manuscripts distributed to
+reviewers identify reviews produced by pasting the paper into an external model, and the mechanism
+supported the rejection of 497 papers, roughly 2\,\% of submissions, at ICML 2026 \bcite{gibney2026}. It
+asks a question with a determinate answer, namely whether this artefact travelled through this channel,
+rather than the undecidable one about whether a text looks machine-written.
+
+Applied to the modes of Chapter~\ref{chp:background}, the consequences are uneven. Language polishing
+stays permitted, with declaration, since no manuscript content leaves the venue and no judgement is
+delegated. Comprehension support stays permitted on venue infrastructure, which keeps the benefit and
+answers the confidentiality objection. Reviewer-side review generation is prohibited, because it
+produces every risk above and none of the benefits. Venue-side feedback on reviews and targeted
+screening should be actively encouraged, the first because it has the largest randomised effect on
+review quality and the second because it performs determinate checks that reviewers currently omit
+\bcite{ansari2026,riehl2026}. A declared, non-decisional AI review is permitted.
+
+The result is deliberately lopsided. It is more permissive than the NIH's \bcite{nih2023} blanket prohibition, since it
+endorses AI review outright where the venue runs it, and since it forbids reviewer-side generation rather than merely discouraging
+it. That asymmetry is not a compromise. It follows from the evidence, because the two architectures do
+not share a risk profile and therefore do not warrant a single rule.

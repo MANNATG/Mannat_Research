@@ -1,0 +1,35 @@
+\chapter{Counterarguments and Rebuttal}\label{chp:rebuttal}
+\section{If AI reviews are good, why not let them decide?}
+
+\bcite{kim2026} report the strongest AI reviewer scoring
+above each paper's top-rated human, 60.0\,\% against 48.2\,\%, and \bcite{biswas2026}
+found participants preferring AI reviews on technical accuracy. Withholding decisional weight from the
+better assessor looks like protecting human prerogative rather than quality.
+
+But that comparison is between individual reviewers, and peer review is not an individual estimator. Its accuracy comes from aggregating assessors whose errors are weakly correlated, and the same paper reports AI reviewers agreeing with each other at 21\,\% where human pairs agree at 3\,\%.\bcite{dycke2025} supply the concrete failure: automatic review generators do not reliably detect faulty research logic, which is the error class aggregation exists to catch. Giving decisional weight to an assessor strong on surface correctness and weak on internal consistency optimises the metric and degrades the function, the pattern \bcite{checco2021} showed when a model reproduced review outcomes from superficial features alone.
+
+\section{Prohibiting reviewer-side use is unenforceable}
+
+Reviewers already ignore policy at scale, and \bcite{sadasivan2023} shows that the detection is
+unreliable in principle, so a prohibition arguably just adds a rule that only honest people follow.
+
+That is decisive against output classification and largely irrelevant to input instrumentation. Whether a text looks machine-written is undecidable in the limit, and \bcite{liang2023detectors} shows that it can be answered with bias against non-native English writers. Whether a particular manuscript travelled through an external channel is a different question, and the venue owns the artefact that would have to be pasted; ICML 2026 embedded canaries and identified the violations behind 497 rejections in one cycle \bcite{gibney2026}. The enforcement needs only to
+be credible and not complete. The present regime pairs prohibition with a near-zero detection probability
+and a binary declaration, which is why non-compliance is the equilibrium.
+
+\section{Venue-side AI creates a single point of failure}
+
+This is the strongest objection. If every submission meets one venue-operated model, its blind spots
+become the venue's, and authors can optimize against a fixed target; \bcite{li2026gaming} which already reached a 38\,\% without knowing the model, and \bcite{yang2026} needs only cosmetic revisions. Distributed use is at least a moving target.
+
+Therefore, this can be considered as a design constraint rather than a refutation. The comparison is not a centralisation against no AI but against an uncontrolled spread of external models, which is equally gameable and
+additionally unmeasurable: an attack on reviewer-side deployment leaves no trace, whereas one on a venue system shows up in aggregate, because the venue holds the inputs, prompts and outputs. The non-decisional rule then caps the payoff, since an attack on a review that carries no score moves nothing. And the constraint itself should simply be adopted, with adversarial evaluation, prompt versioning and rotation, which is what \bcite{lin2026} argues for hidden-prompt defence.
+
+\section{The residual objection}
+
+One difficulty that cannot be solved is that all of this presumes that a venue is able to host inference, embed canaries and run adversarial evaluation. Large conferences have that capacity \bcite{biswas2026,gibney2026} but the
+small journals run by volunteer editors do not, and for them the proposal collapses into a prohibition
+they cannot enforce along with a declaration they cannot verify. The result is likely a two-tier system. The
+mitigation is institutional rather than technical, since hosted inference and declaration schemas are
+shared infrastructure of the sort Crossref and ORCID already provide, and \bcite{kuznetsov2024} argue independently that standardised peer review data is a precondition for
+studying the process at all.

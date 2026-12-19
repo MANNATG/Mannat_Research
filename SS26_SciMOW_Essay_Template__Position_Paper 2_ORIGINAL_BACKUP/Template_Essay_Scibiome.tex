@@ -1,0 +1,122 @@
+\documentclass[11pt,a4paper,twosided,open=any,bibliography=totoc,listof=totoc]{scrbook}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{relsize}
+\usepackage{graphicx}
+\usepackage{xcolor}
+    \definecolor{tubsRed}{cmyk}{0.1,1.0,0.8,0.0}
+    \definecolor{tuRed}{cmyk}{0.1,1.0,0.8,0.0}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{fancyhdr}
+\usepackage{booktabs}
+\usepackage{pifont} 
+\usepackage{lipsum}
+\usepackage{amssymb}
+\usepackage{enumitem}
+\usepackage{csquotes}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\usepackage[
+backend=biber,
+style=numeric,
+sorting=none,
+backref=true,
+maxbibnames=99,
+giveninits=true,
+hyperref=true
+]{biblatex}
+\newrobustcmd*{\bcite}[1]{\textbf{\textcite{#1}}}
+\newrobustcmd*{\bpcite}[1]{(\textbf{\textcite{#1}})}
+
+\addbibresource{references.bib} %Imports bibliography file
+\DefineBibliographyStrings{english}{
+  bibliography = {References},
+}
+\hyphenpenalty=1000
+\pretolerance=5000
+\tolerance=1000
+\emergencystretch=8pt
+\setlength{\parskip}{8pt}
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}      % no extra space between paragraphs
+
+\begin{document}
+
+\pagestyle{empty}      % Kopfzeile bleibt leer
+\pagenumbering{gobble}
+\begin{titlepage}
+\vspace*{-3.8cm}
+\hspace*{-2cm}\begin{minipage}{1.25\textwidth}
+\includegraphics[width=6.3cm]{TUBraunschweig_4C.pdf}\setlength{\unitlength}{1mm}\begin{picture}(00,00)(0,0)\color{tuRed}\put(000,004){\line(1,0){150}}\end{picture}%\hfill
+\parbox[b]{0.68\textwidth}{\hfill\includegraphics[width=8cm,height=2.4cm,keepaspectratio]{scibiome logo.png}\\~}
+\end{minipage}
+~\\[5ex]
+\begin{center}
+{\relsize{3}{\textbf{\textsc{Should Peer Review Remain Anonymous in the Age of AI-Assisted Manuscript Evaluation?}}}}\\[8ex]
+Essay \\
+Type: Position Paper \\ [7ex]
+GULATI MANNAT\\
+Matriculation Number: 5644447\\
+m.gulati@tu-braunschweig.de\\
+Field of Study: Msc. Data Science\\[8ex]
+\vfill
+\begin{tabular}{l<{\hspace{5mm}} r<{\hspace{5mm}}}\\
+Examiner:& Prof. Dr. Tim Kacprowski\\
+\end{tabular}\\[8ex]
+Technische Universität Braunschweig\\
+Institute of Data Science in Biomedicine\\
+Rebenring 56, 38106 Braunschweig\\[8ex]
+\begin{tabular}{l<{\hspace{5mm}} r<{\hspace{5mm}}}\\
+Submitted on & 14.09.2026\\
+\end{tabular}
+\end{center}
+
+\end{titlepage}
+\clearpage
+
+\newgeometry{left=2cm,top=3cm,right=2cm,bottom=3cm}
+
+% start placeholder
+
+% end placeholder
+
+\include{abstract}
+\clearpage
+
+\tableofcontents
+\clearpage
+
+\pagestyle{fancy}
+\pagenumbering{arabic}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\renewcommand{\subsectionmark}[1]{\markright{#1}{}}
+\clearpage
+
+\include{chp_intro}
+\include{chp_background}
+\include{chp_your_argument}
+\include{chp_counterargument_and_rebuttal}
+\include{chp_conclusion}
+\include{chp_literature_research_strategy}
+
+
+\printbibliography
+\clearpage
+\pagenumbering{roman}
+\include{loa}
+\addcontentsline{toc}{chapter}{List of Frequently Used Abbreviations} % delete if not applicable
+\clearpage
+\listoffigures % delete if not applicable
+\clearpage
+\listoftables  % delete if not applicable
+\clearpage
+\include{decl}
+\addcontentsline{toc}{chapter}{Eigenständigkeitserklärung}
+\newpage
+\thispagestyle{empty}
+\mbox{}
+\newpage
+\end{document}

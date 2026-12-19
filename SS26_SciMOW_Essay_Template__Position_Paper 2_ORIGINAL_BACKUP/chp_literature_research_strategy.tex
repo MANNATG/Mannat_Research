@@ -1,0 +1,99 @@
+\chapter{Literature Research Strategy}\label{chp:literature_research_strategy}
+
+This chapter documents how relevant sources were identified, screened, and synthesised for this essay.
+The protocol is the one adopted for the broader project on anonymity and AI-assisted manuscript
+evaluation, narrowed here to a single angle: the risks and benefits of AI reviewer assistance. Survey
+and review articles on AI in the peer review pipeline were prioritised in order to establish the
+conceptual landscape, and were complemented with primary quantitative studies providing representative
+prevalence estimates, capability evaluations, manipulation results, and outcome effects on score and
+acceptance.
+
+\section{Sources and Databases}
+
+The primary indices were Google Scholar, with programmatic retrieval of result pages, together with
+arXiv, PubMed/PMC, DBLP, the ACL Anthology, OpenReview and SSRN. Secondary sources were publisher and
+funder editorial or policy pages (Springer Nature, Elsevier, NIH), conference programme-committee
+reports and blog posts from ICLR, ICML, NeurIPS and AAAI, news and comment in \emph{Nature} and
+\emph{Science}, and the reference lists of recent surveys, which were used for backward and forward
+snowballing.
+
+\section{Search Strategy}
+
+Recent surveys and narrative overviews of AI in peer review were used as seed sources, from which the
+taxonomy and terminology of Chapter~\ref{chp:background} were derived, in particular the distinction
+between reviewer-side and venue-side deployment.
+
+A web crawl of Google Scholar and arXiv listings was performed in Python, using \texttt{requests} and
+\texttt{BeautifulSoup}, to collect titles, venues, years and links for candidate papers. Queries were
+issued with polite rate limiting, caching, and respect for robots directives. Retrieved metadata were
+normalised into a tabular index for downstream screening, and every bibliographic record used in this
+essay was subsequently verified against Crossref and the arXiv API.
+
+The following keyword patterns, with logical operators and year filters, were used, and combinations
+were expanded systematically:
+
+\begingroup\small
+\begin{itemize}
+\item \texttt{"large language model" OR LLM OR ChatGPT OR GPT AND "peer review"}
+\item \texttt{AI AND "peer review" AND (bias OR fairness OR manipulation OR gaming)}
+\item \texttt{"AI-generated" OR "AI-assisted" AND review AND (detection OR detectability)}
+\item \texttt{"automatic review generation" OR "LLM reviewer" AND (evaluation OR benchmark)}
+\item \texttt{watermark OR "text detector" AND "peer review" AND LLM}
+\item \texttt{"prompt injection" OR "hidden prompt" AND manuscript AND review}
+\item \texttt{"reviewer fatigue" OR "reviewer shortage" AND (workload OR burden)}
+\item \texttt{"peer review" AND policy AND (ICLR OR ICML OR NeurIPS OR AAAI OR NIH)}
+\end{itemize}
+\endgroup
+
+\section{Inclusion and Exclusion Criteria}
+
+Items were included where they focused on peer review as a process, pre- or post-publication and in any
+disciplinary context; where they explicitly treated AI or LLM involvement in generating, assisting,
+screening or detecting reviews; where they reported an empirical evaluation with a clear method, such
+as a survey, randomised trial, corpus analysis, quasi-experiment, adversarial study or detection
+benchmark, together with reported outcome measures such as acceptance rate, score delta, overlap rate,
+attack success rate, detector accuracy or reviewer willingness; where they fell predominantly within
+2021--2026, reflecting the post-ChatGPT period while retaining pre-LLM baselines for comparison; and
+where they appeared in archival venues, reputable preprint servers, or editorial and policy
+publications from established publishers and funders.
+
+Items were excluded where they concerned review or evaluation processes unrelated to scholarly
+manuscripts, unless directly transferable; where they were opinion pieces with no empirical or
+methodological grounding, except where cited explicitly as editorial position; where they duplicated or
+extended earlier versions without substantive new findings; where AI involvement was mentioned only
+tangentially rather than treated as a central variable; and where the manuscript was unavailable or the
+metadata unrecoverable.
+
+\section{Screening and Selection Workflow}
+
+Titles and abstracts were screened first to remove clear non-matches. Remaining items were full-text
+scanned to record the deployment mode studied, that is reviewer-side or venue-side and decisional or
+additive, along with study design, sample or corpus size, outcome metrics, and stated limitations. The
+locus annotation was extracted at this stage, and it is what made the argument of
+Chapter~\ref{chp:argument} visible in the first place. Backward and forward snowballing from selected
+items, in particular from the large-scale prevalence estimates and the conference-pilot reports, was
+repeated until saturation.
+
+\section{Data Extraction and Synthesis}
+
+For each included paper the following were extracted: deployment mode and locus; the primary angle
+addressed, whether AI benefit, AI risk or capability limit; study type and data source; key
+quantitative findings such as effect sizes, percentages, $p$-values and attack success rates, where
+reported; venue or dataset context, such as ICLR, ICML, NeurIPS, AAAI or Nature-family journals; and
+stated limitations together with author-acknowledged confounds. These were consolidated into a
+structured comparison used to organise Chapter~\ref{chp:argument}.
+
+\section{Limitations and Bias Control}
+
+Automated crawling of aggregator sites may be incomplete and is subject to terms-of-service
+constraints; this was mitigated by cross-checking across multiple indices and by manual verification of
+high-impact or frequently cross-cited items. Framing bias was addressed deliberately, in that sources
+reporting AI benefits, such as feedback quality, review improvement and screening coverage, were
+balanced against sources reporting AI risks, such as score inflation, gaming, capability failure and
+detector unreliability, and both were sought in comparable numbers. Recency bias is a genuine
+constraint, since almost the entire evidence base postdates 2023 and a substantial part of it remains
+at preprint stage; where a finding rests on a single unrefereed study, this is stated in the text.
+Venue bias is a further limitation, because the large-scale quantitative evidence is concentrated in
+computer science conferences with open review data, and its generalisation to journal review in other
+disciplines has not been established.
+
